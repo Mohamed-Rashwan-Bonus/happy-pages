@@ -35,8 +35,19 @@
   --soft:#5d6f97;
   --muted:#7d88a2;
   --cover:#9e3b33;
+  --accent:var(--cover);
+  --emboss:color-mix(in srgb,var(--cover),#fbf1df 64%);
+  --emboss-soft:color-mix(in srgb,var(--cover),#fbf1df 58%);
+  --emboss-faint:color-mix(in srgb,var(--cover),#fbf1df 56%);
   --hand:'Mansalva','Caveat',cursive;
   --line:#c8b693;
+}
+/* Light covers (like bubblegum pink) get deep berry lettering so the emboss and page text stay readable. */
+html.light-cover{
+  --accent:color-mix(in srgb,var(--cover),#461424 60%);
+  --emboss:color-mix(in srgb,var(--cover),#3e0f1e 58%);
+  --emboss-soft:color-mix(in srgb,var(--cover),#3e0f1e 50%);
+  --emboss-faint:color-mix(in srgb,var(--cover),#3e0f1e 44%);
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -113,16 +124,16 @@ body.app #welcome{display:none}
 .cb-cover::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.16;mix-blend-mode:overlay;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 .cb-cover::after{content:"";position:absolute;left:6.8%;top:0;bottom:0;width:2px;border-radius:2px;background:#00000038;box-shadow:1px 0 0 #ffffff26,4px 0 8px #00000024;pointer-events:none}
-.cb-frame{position:absolute;inset:13px 12px 13px 19px;border-radius:5px 9px 9px 5px;border:2px dashed color-mix(in srgb,var(--cover),#fbf1df 56%);opacity:.52;pointer-events:none}
-.cb-heart{position:absolute;left:50%;top:36.5%;width:clamp(30px,4.6vw,46px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(1.5deg);color:color-mix(in srgb,var(--cover),#fbf1df 64%);opacity:.93;pointer-events:none;filter:drop-shadow(0 1px 0 #00000055)}
+.cb-frame{position:absolute;inset:13px 12px 13px 19px;border-radius:5px 9px 9px 5px;border:2px dashed var(--emboss-faint);opacity:.52;pointer-events:none}
+.cb-heart{position:absolute;left:50%;top:36.5%;width:clamp(30px,4.6vw,46px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(1.5deg);color:var(--emboss);opacity:.93;pointer-events:none;filter:drop-shadow(0 1px 0 #00000055)}
 .cb-heart svg{display:block;width:100%;height:100%;fill:currentColor}
-.cb-spark{position:absolute;width:clamp(11px,1.7vw,17px);aspect-ratio:1;color:color-mix(in srgb,var(--cover),#fbf1df 60%);opacity:.78;pointer-events:none;filter:drop-shadow(0 1px 0 #00000045)}
+.cb-spark{position:absolute;width:clamp(11px,1.7vw,17px);aspect-ratio:1;color:var(--emboss-soft);opacity:.78;pointer-events:none;filter:drop-shadow(0 1px 0 #00000045)}
 .cb-spark svg{display:block;width:100%;height:100%;fill:currentColor}
 .cb-spark.s1{left:29.5%;top:29.5%;transform:rotate(12deg)}
 .cb-spark.s2{right:27%;top:43%;width:clamp(9px,1.25vw,13px);opacity:.58}
 .cb-ribbon{position:absolute;left:23%;bottom:-12.5%;width:7.6%;height:28%;border-radius:1px 1px 2px 2px;background:linear-gradient(90deg,#cf8f35,#f3bd64 42%,#f6c873 56%,#d29137);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);pointer-events:none;filter:drop-shadow(0 2px 2px #0009)}
-.cb-title{position:absolute;left:12%;right:11%;top:47%;text-align:center;font:clamp(1.35rem,2.3vw,2.05rem)/1.05 var(--hand);color:color-mix(in srgb,var(--cover),#fbf1df 68%);opacity:.92;text-shadow:0 -1px 0 #0008,0 1px 1px #ffffff45;transform:rotate(1.5deg);overflow-wrap:anywhere;pointer-events:none}
-.cb-owner{position:absolute;left:12%;right:11%;top:calc(47% + clamp(1.8rem,3.1vw,2.6rem));text-align:center;font:1rem var(--hand);color:color-mix(in srgb,var(--cover),#fbf1df 58%);opacity:.75;text-shadow:0 -1px 0 #0006,0 1px 0 #ffffff35;transform:rotate(1.5deg);pointer-events:none}
+.cb-title{position:absolute;left:12%;right:11%;top:47%;text-align:center;font:clamp(1.35rem,2.3vw,2.05rem)/1.05 var(--hand);color:var(--emboss);opacity:.92;text-shadow:0 -1px 0 #0008,0 1px 1px #ffffff45;transform:rotate(1.5deg);overflow-wrap:anywhere;pointer-events:none}
+.cb-owner{position:absolute;left:12%;right:11%;top:calc(47% + clamp(1.8rem,3.1vw,2.6rem));text-align:center;font:1rem var(--hand);color:var(--emboss-soft);opacity:.75;text-shadow:0 -1px 0 #0006,0 1px 0 #ffffff35;transform:rotate(1.5deg);pointer-events:none}
 .hello{width:min(520px,100%);background:linear-gradient(180deg,#f7f0df,#f1e7d2);border-radius:12px;padding:36px 40px 30px;box-shadow:0 30px 70px #000a,0 2px 0 #ffffffcc inset,0 0 0 1px #0000000d;color:var(--ink);position:relative;animation:helloIn .7s .08s cubic-bezier(.2,.9,.25,1.05) both}
 @keyframes helloIn{from{opacity:0;transform:translateY(24px) rotate(.5deg)}to{opacity:1;transform:none}}
 .mini-sticker{position:absolute;width:40px;height:40px;pointer-events:none;z-index:3}
@@ -132,13 +143,13 @@ body.app #welcome{display:none}
 .hello-tape{position:absolute;top:-13px;left:50%;width:108px;height:28px;transform:translateX(-50%) rotate(-1.5deg);background:linear-gradient(90deg,#e7cf9d,#dcc38f 45%,#e6cf9e);opacity:.92;box-shadow:0 1px 3px #0003;clip-path:polygon(0 8%,4% 0,96% 4%,100% 0,99% 92%,95% 100%,5% 96%,0 100%);pointer-events:none}
 .hello-tape::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff4 0 2px,transparent 2px 6px);opacity:.5}
 .hello::after{content:"";position:absolute;right:0;bottom:0;width:30px;height:30px;border-radius:0 0 12px 0;background:linear-gradient(135deg,transparent 47%,#d3c4a6 50%,#f4ecd8 54%);box-shadow:-2px -2px 3px #0001;pointer-events:none}
-.hello h1{margin:0 0 8px;color:var(--cover);font:2.7rem/1.05 var(--hand);font-weight:400}
+.hello h1{margin:0 0 8px;color:var(--accent);font:2.7rem/1.05 var(--hand);font-weight:400}
 .intro{margin:0 0 18px;font-size:1.04rem;line-height:1.52;color:#33456f}
 .row{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;margin:12px 0}
-.lab{color:var(--cover);font-size:1.12rem}
+.lab{color:var(--accent);font-size:1.12rem}
 .underline{font:1.14rem var(--hand);color:var(--ink);background:none;border:0;border-bottom:2px dotted #b9ab8e;padding:2px 2px 5px;width:100%;outline:none;border-radius:0}
 .underline::placeholder{color:#8f99b0;opacity:.8}
-.underline:focus{border-bottom-style:solid;border-color:var(--cover)}
+.underline:focus{border-bottom-style:solid;border-color:var(--accent)}
 .swatches{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
 .swatch{width:25px;height:25px;border-radius:50%;background:var(--c);border:0;padding:0;cursor:pointer;flex:none;box-shadow:inset 0 1px 2px #ffffff55,inset 0 -2px 3px #00000033,0 1px 2px #0005;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s}
 .swatch:hover{transform:scale(1.14) translateY(-1px)}
@@ -146,19 +157,19 @@ body.app #welcome{display:none}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--card),0 0 0 4.5px var(--ink)}
 .writings,.opts{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
 .lnk{font:1.06rem var(--hand);color:var(--ink);background:none;border:0;padding:1px 2px;cursor:pointer;border-radius:4px;text-align:left;transition:color .18s,transform .18s}
-.lnk:hover{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;color:var(--cover)}
+.lnk:hover{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;color:var(--accent)}
 .lnk:active{transform:scale(.95)}
-.lnk[aria-pressed="true"]{text-decoration:underline solid 2px;text-underline-offset:4px;color:var(--cover)}
+.lnk[aria-pressed="true"]{text-decoration:underline solid 2px;text-underline-offset:4px;color:var(--accent)}
 .lnk.ghost{font-size:.96rem;color:var(--muted)}
 .tiny{font-size:.94rem;line-height:1.5;color:#6f7b96;margin:14px 0 0}
 .welcome-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;flex-wrap:wrap}
 .openBtn{display:inline-block;margin:0;font:1.5rem var(--hand);color:#22345e;background:none;border:0;border-bottom:2.5px solid #22345e;padding:0 2px 2px;cursor:pointer;transition:color .18s,border-color .18s,transform .18s}
 .openBtn span{display:inline-block;transition:transform .22s cubic-bezier(.2,.9,.3,1.5)}
-.openBtn:hover{color:var(--cover);border-color:var(--cover);transform:translateY(-1px)}
+.openBtn:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
 .openBtn:hover span{transform:translateX(5px)}
 .openBtn:active{transform:scale(.97)}
 .installLink{color:var(--muted);font-size:.98rem;text-decoration:underline dotted;text-underline-offset:4px}
-.installLink:hover{color:var(--cover)}
+.installLink:hover{color:var(--accent)}
 
 /* ---------- stage & book ---------- */
 #stage{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 16px 16px}
@@ -189,7 +200,7 @@ body.app #welcome{display:none}
 .bc.tr{right:0;top:0;border-radius:0 22px 0 14px;clip-path:polygon(0 0,100% 0,100% 100%)}
 .bc.bl{left:0;bottom:0;border-radius:0 0 0 22px;clip-path:polygon(0 0,0 100%,100% 100%)}
 .bc.br{right:0;bottom:0;border-radius:0 0 22px 0;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.page{position:relative;z-index:2;background-color:var(--paper);overflow:hidden;display:flex;flex-direction:column;padding:26px 32px 15px;min-width:0;min-height:0;box-shadow:inset 0 0 46px #b79f6e30}
+.page{position:relative;z-index:2;background-color:var(--paper);overflow:hidden;display:flex;flex-direction:column;padding:26px 32px 15px;min-width:0;min-height:0;box-shadow:inset 0 0 46px #b79f6e30;container-type:size}
 .page.left{border-radius:9px 2px 2px 9px}
 .page.right{border-radius:2px 9px 9px 2px}
 .book[data-pages="dots"] .page{background-image:radial-gradient(circle,#c4ae86 1.15px,transparent 1.7px);background-size:20px 20px;background-position:10px 10px}
@@ -240,12 +251,12 @@ body.app #welcome{display:none}
 .flipLeaf.mobile .leafFace.front::after{background:linear-gradient(to left,rgba(0,0,0,.03),rgba(20,14,8,.5));animation:leafDark .42s ease-in both}
 @keyframes leafDark{from{opacity:0}to{opacity:1}}
 @keyframes leafLight{from{opacity:.85}to{opacity:0}}
-.month{font:2.45rem/1.06 var(--hand);color:var(--cover);margin:0 0 8px 2px;text-transform:lowercase;flex:none;position:relative;z-index:2;display:flex;align-items:baseline;gap:10px;transform-origin:left center}
+.month{font:2.45rem/1.06 var(--hand);color:var(--accent);margin:0 0 8px 2px;text-transform:lowercase;flex:none;position:relative;z-index:2;display:flex;align-items:baseline;gap:10px;transform-origin:left center}
 .month .year{font:1.05rem var(--hand);color:#7c89a8;opacity:.85;letter-spacing:.04em}
 .entries{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;position:relative;z-index:2}
 .entries:empty{display:none}
 .aa{position:absolute;z-index:8;top:20px;right:24px;background:none;border:0;font:1.5rem var(--hand);color:#566a97;cursor:pointer;opacity:.8;padding:2px 8px;border-radius:8px;transition:opacity .18s,color .18s,background .18s,transform .2s}
-.aa:hover,.aa[aria-expanded="true"]{opacity:1;color:var(--cover);background:#ffffff59;transform:rotate(-5deg) scale(1.06)}
+.aa:hover,.aa[aria-expanded="true"]{opacity:1;color:var(--accent);background:#ffffff59;transform:rotate(-5deg) scale(1.06)}
 /* ---------- a taped win ---------- */
 .win{display:flex;flex-direction:column;align-items:center;min-height:0;position:relative;padding-top:8px;
   animation:tapeIn .5s cubic-bezier(.2,.85,.25,1.12) both;animation-delay:calc(var(--i,0) * 70ms + 30ms)}
@@ -269,11 +280,11 @@ body.app #welcome{display:none}
   background:#f7efdd;color:var(--ink);font:600 13px/24px system-ui,sans-serif;cursor:pointer;opacity:0;
   box-shadow:0 1px 4px #0006;transition:opacity .15s,background .15s}
 .win:hover .trash,.win:focus-within .trash,.trash.armed{opacity:1}
-.trash.armed{background:var(--cover);color:#fff}
+.trash.armed{background:var(--accent);color:#fff}
 @media (hover:none){.trash{opacity:.85}}
 .cap{display:flex;align-items:baseline;gap:7px;margin:10px 0 0;width:90%;max-width:90%;font:1.3rem/1.25 var(--hand);color:var(--ink)}
 .cap .dateWrap{position:relative;flex:none;display:inline-flex}
-.cap .date{background:none;border:0;padding:0 1px 2px;margin:0;font:inherit;color:var(--cover);white-space:nowrap;flex:none;cursor:pointer;
+.cap .date{background:none;border:0;padding:0 1px 2px;margin:0;font:inherit;color:var(--accent);white-space:nowrap;flex:none;cursor:pointer;
   border-bottom:2px dotted transparent;border-radius:0;transition:border-color .18s,color .18s}
 .cap .date::after{content:"✎";font-size:.68em;opacity:.42;margin-left:3px;vertical-align:.12em;transition:opacity .18s}
 .cap .date:hover,.cap .date:focus-visible{border-bottom-color:currentColor}
@@ -283,7 +294,26 @@ body.app #welcome{display:none}
   font:1.3rem/1.25 var(--hand);color:var(--ink);padding:0 1px 2px;outline:none;transition:border-color .18s}
 .cap .note::placeholder{color:#7d89a6;opacity:.85}
 .cap .note:hover,.cap .note:focus{border-bottom-color:#2c3e6655}
-.cap .note:focus{border-bottom-style:solid;border-bottom-color:var(--cover)}
+.cap .note:focus{border-bottom-style:solid;border-bottom-color:var(--accent)}
+
+/* ---------- several pictures on one page ---------- */
+.entries.multi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;align-content:start;align-items:start;justify-items:center}
+.entries.multi .win{width:100%;padding-top:4px}
+.entries.multi .shotWrap{max-width:94%}
+.entries.multi .shot img{max-height:min(21cqh,150px)}
+.entries.multi .tape{width:52px;height:18px;top:-9px}
+.entries.multi .trash{top:-9px;right:-5px}
+.entries.multi .cap{flex-direction:column;align-items:center;gap:0;margin:6px 0 0;width:100%;max-width:100%;font-size:1.04rem;line-height:1.18;text-align:center}
+.entries.multi .cap .date{font-size:.84em;opacity:.95}
+.entries.multi .cap .note{flex:none;width:100%;font-size:1em;text-align:center;padding-bottom:3px}
+.entries.multi[data-count="5"] .shot img,.entries.multi[data-count="6"] .shot img{max-height:min(16cqh,118px)}
+.page.hosting .entries.multi .shot img{max-height:min(17cqh,132px)}
+.page.hosting .entries.multi[data-count="5"] .shot img,.page.hosting .entries.multi[data-count="6"] .shot img{max-height:min(13cqh,98px)}
+.addHere{align-self:center;flex:none;display:inline-flex;align-items:center;gap:5px;margin:7px auto 0;padding:2px 10px 4px;background:none;border:1.6px dashed #2c3e6640;border-radius:99px;color:#52648b;font:.95rem/1.2 var(--hand);cursor:pointer;opacity:.82;transition:opacity .18s,background .18s,border-color .18s,color .18s,transform .18s}
+.addHere .plus{font-size:1.05em;line-height:.7;transform:translateY(-1px)}
+.addHere:hover{opacity:1;color:var(--accent);border-color:var(--accent);background:#ffffff70;transform:translateY(-1px)}
+.addHere:active{transform:scale(.96)}
+.entries.multi .addHere{grid-column:1/-1;justify-self:center;margin-top:4px}
 
 /* ---------- add a win ---------- */
 .addBox{flex:none;align-self:center;position:relative;z-index:2;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:7px;width:min(82%,330px);margin:12px auto 4px;padding:16px 10px;
@@ -292,7 +322,7 @@ body.app #welcome{display:none}
 .addBox::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:42%;background:linear-gradient(100deg,transparent,#ffffff8c,transparent);transform:skewX(-18deg);pointer-events:none;animation:addSheen 5.4s ease-in-out infinite}
 .addBox > *{position:relative;z-index:1}
 .addBox .plus{font-size:1.5rem;line-height:.65;transform:translateY(-1px);transition:transform .3s cubic-bezier(.2,.9,.3,1.5)}
-.addBox:hover{background:#ffffff75;border-color:var(--cover);color:var(--cover);opacity:1;transform:translateY(-2px) scale(1.015)}
+.addBox:hover{background:#ffffff75;border-color:var(--accent);color:var(--accent);opacity:1;transform:translateY(-2px) scale(1.015)}
 .addBox:hover .plus{transform:translateY(-1px) rotate(90deg) scale(1.1)}
 .addBox:active{transform:scale(.98)}
 @keyframes addBreath{0%,100%{box-shadow:0 0 0 0 #ffffff00}50%{box-shadow:0 0 0 6px #ffffff17}}
@@ -309,11 +339,11 @@ body.app #welcome{display:none}
 .sample svg{display:block;width:100%;height:auto;border-radius:5px;background:#fff;padding:5px;box-shadow:0 2px 0 #0002,0 8px 14px -5px #0006}
 .sample .tape{top:-10px;width:62px;height:20px}
 .sample figcaption{margin-top:9px;font:1.14rem var(--hand);color:var(--ink);text-align:center;transform:rotate(1.2deg)}
-.sample .sdate{color:var(--cover);margin-right:6px}
+.sample .sdate{color:var(--accent);margin-right:6px}
 .hintNote{font:1.2rem/1.4 var(--hand);color:#3c5387;margin:16px 6px 0;max-width:30ch}
 .hintMob{display:none;font:1.08rem/1.42 var(--hand);color:#3c5387;text-align:center;margin:10px 6px 0;flex:none;position:relative;z-index:2}
 .pageFoot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:5px;min-height:18px;font:.92rem var(--hand);color:#7f89a2;opacity:.85;position:relative;z-index:2}
-.ownerLabel{color:var(--cover);opacity:.85}
+.ownerLabel{color:var(--accent);opacity:.85}
 .ownerLabel:empty{display:none}
 .brandFoot{letter-spacing:.02em}
 
@@ -325,12 +355,12 @@ body.app #welcome{display:none}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(-8px) rotate(.5deg)}to{opacity:1;transform:none}}
 .panel:not([hidden]) .prow{animation:prowIn .34s cubic-bezier(.2,.9,.25,1.05) both;animation-delay:calc(var(--r,0) * 32ms + 45ms)}
 @keyframes prowIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
-.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 8px;margin-bottom:2px;border-bottom:2px dotted #c3b491;color:var(--cover);font-size:1.35rem}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 8px;margin-bottom:2px;border-bottom:2px dotted #c3b491;color:var(--accent);font-size:1.35rem}
 .pclose{background:none;border:0;color:#8a95ad;font:1.6rem/1 system-ui,sans-serif;cursor:pointer;padding:0 4px;border-radius:6px;transition:color .18s,transform .22s}
-.pclose:hover{color:var(--cover);transform:rotate(90deg)}
+.pclose:hover{color:var(--accent);transform:rotate(90deg)}
 .prow{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed #00000017}
 .prow:last-of-type{border-bottom:0}
-.plab{color:var(--cover);font-size:1.12rem}
+.plab{color:var(--accent);font-size:1.12rem}
 .panel .underline{font-size:1.1rem;padding-bottom:3px}
 .swatches{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
 .panel .swatches{gap:9px}
@@ -338,7 +368,7 @@ body.app #welcome{display:none}
 .panel .lnk{font-size:1.04rem}
 .panel .opts,.panel .writings{gap:2px 13px}
 .panel .tiny{margin:10px 0 0;font-size:.9rem;line-height:1.45}
-.tiny-heart{color:var(--cover);white-space:nowrap}
+.tiny-heart{color:var(--accent);white-space:nowrap}
 .winsOpts{display:flex;flex-direction:column;gap:3px;min-width:0}
 .winLinks{display:flex;flex-wrap:wrap;gap:2px 16px}
 .pnote{margin:2px 0 0;font-size:.86rem;line-height:1.4;color:#7a86a0;font-family:system-ui,sans-serif}
@@ -370,7 +400,7 @@ dialog#zoom::backdrop{background:#0b0f1acc;backdrop-filter:blur(3px);animation:b
 dialog#zoom img{display:block;max-width:94vw;max-height:90vh;border-radius:8px;box-shadow:0 20px 60px #000a,0 0 0 6px #f4ead6;cursor:zoom-out}
 body.over .book{outline:3px dashed #ffd27a;outline-offset:8px;animation:overPulse .8s ease-in-out infinite alternate}
 @keyframes overPulse{to{outline-offset:13px}}
-.dropVeil{position:fixed;left:50%;bottom:8vh;z-index:60;transform:translate(-50%,14px) rotate(-1.5deg);background:#f7efdd;color:var(--cover);font:1.18rem var(--hand);padding:9px 20px;border-radius:99px;box-shadow:0 12px 28px #0008,0 1px 0 #fff inset;opacity:0;pointer-events:none;transition:opacity .2s,transform .28s cubic-bezier(.2,1.2,.3,1);white-space:nowrap}
+.dropVeil{position:fixed;left:50%;bottom:8vh;z-index:60;transform:translate(-50%,14px) rotate(-1.5deg);background:#f7efdd;color:var(--accent);font:1.18rem var(--hand);padding:9px 20px;border-radius:99px;box-shadow:0 12px 28px #0008,0 1px 0 #fff inset;opacity:0;pointer-events:none;transition:opacity .2s,transform .28s cubic-bezier(.2,1.2,.3,1);white-space:nowrap}
 body.over .dropVeil{opacity:1;transform:translate(-50%,0) rotate(-1.5deg)}
 /* ---------- calendar ---------- */
 dialog#calendar{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100vh;margin:0;color:var(--ink);overflow:hidden}
@@ -380,37 +410,37 @@ dialog#calendar[open]{display:flex;align-items:center;justify-content:center;pad
 .calSheet{position:relative;width:min(720px,100%);max-height:min(88vh,780px);overflow:auto;background:linear-gradient(180deg,#faf4e6,#f0e6d0);border-radius:16px;padding:22px 24px 20px;box-shadow:0 34px 90px #000b,0 2px 0 #fff inset,0 0 0 1px #00000014;animation:calIn .38s cubic-bezier(.2,.9,.25,1.08) both;scrollbar-width:thin;scrollbar-color:#c9b992 transparent}
 @keyframes calIn{from{opacity:0;transform:translateY(20px) scale(.94) rotate(-1.2deg)}to{opacity:1;transform:none}}
 .calHead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}
-.calTitle{font:2.15rem/1 var(--hand);color:var(--cover);text-transform:lowercase}
+.calTitle{font:2.15rem/1 var(--hand);color:var(--accent);text-transform:lowercase}
 .calSub{font:1rem/1.3 var(--hand);color:#6f7b96;margin-top:5px}
 .calNav{display:flex;align-items:center;gap:4px;flex:none}
 .calNav button{background:none;border:0;font:1.05rem var(--hand);color:var(--ink);cursor:pointer;border-radius:99px;padding:6px 11px;transition:background .18s,color .18s,transform .18s}
-.calNav button:hover{background:#0000000d;color:var(--cover);transform:translateY(-1px)}
+.calNav button:hover{background:#0000000d;color:var(--accent);transform:translateY(-1px)}
 .calNav button:active{transform:scale(.94)}
 .calNav .calArrow{font-size:1.9rem;line-height:1;padding:1px 10px 5px}
 .calNav .calTodayBtn{text-decoration:underline dotted;text-underline-offset:4px}
 .calNav .calClose{font:1.6rem/1 system-ui,sans-serif;color:#8a95ad;padding:2px 8px;margin-left:2px}
-.calNav .calClose:hover{color:var(--cover)}
+.calNav .calClose:hover{color:var(--accent)}
 .calDows{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:4px}
 .calDows span{text-align:center;font:1rem var(--hand);color:#8b7f66;opacity:.9}
 .calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .calCell{position:relative;aspect-ratio:1/1.04;border:0;border-radius:11px;background:#00000006;color:var(--ink);font:1.2rem/1 var(--hand);padding:0;min-width:0}
 .calCell.blank{background:transparent;visibility:hidden}
 button.calCell{cursor:pointer;background:#fff9;box-shadow:0 1px 0 #fff inset,0 0 0 1px #0000000f;overflow:hidden;transition:transform .18s,box-shadow .18s}
-button.calCell:hover{transform:translateY(-2px) rotate(-.6deg);box-shadow:0 8px 16px -6px #0007,0 0 0 1.5px var(--cover) inset;z-index:2}
+button.calCell:hover{transform:translateY(-2px) rotate(-.6deg);box-shadow:0 8px 16px -6px #0007,0 0 0 1.5px var(--accent) inset;z-index:2}
 .calCell .calNum{position:absolute;top:6px;left:7px;z-index:2;font:1.06rem/1 var(--hand);color:#4a5a80;background:#fbf6ea;border-radius:99px;padding:3px 6px;box-shadow:0 1px 2px #0002}
 .calCell .calPic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transform:scale(1.02);pointer-events:none;z-index:0}
 .calCell.has::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0000 32%,#1a2033b8);pointer-events:none}
 .calCell .calCap{position:absolute;left:6px;right:6px;bottom:6px;z-index:2;color:#fff;font:1rem/1.1 var(--hand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000c}
-.calCell.today{box-shadow:0 0 0 2.5px var(--cover) inset,0 0 0 2px #fbf6ea;background:#fff}
-.calCell.today .calNum{background:var(--cover);color:#fff}
+.calCell.today{box-shadow:0 0 0 2.5px var(--accent) inset,0 0 0 2px #fbf6ea;background:#fff}
+.calCell.today .calNum{background:var(--accent);color:#fff}
 .calCell.selected{box-shadow:0 0 0 2.5px var(--ink) inset,0 4px 12px -4px #0008;transform:translateY(-1px)}
-.calCell .calCount{position:absolute;top:5px;right:5px;z-index:3;min-width:23px;height:23px;border-radius:99px;background:var(--cover);color:#fff;font:600 13px/23px system-ui,sans-serif;text-align:center;padding:0 5px;box-shadow:0 2px 4px #0005,0 0 0 2px #fbf6ea}
+.calCell .calCount{position:absolute;top:5px;right:5px;z-index:3;min-width:23px;height:23px;border-radius:99px;background:var(--accent);color:#fff;font:600 13px/23px system-ui,sans-serif;text-align:center;padding:0 5px;box-shadow:0 2px 4px #0005,0 0 0 2px #fbf6ea}
 .calCell:not(.has) .calNum{color:#9a8f7b}
 .calGrid .calCell{animation:calCellIn .36s cubic-bezier(.2,.9,.25,1.15) backwards;animation-delay:calc(var(--ci,0) * 13ms)}
 @keyframes calCellIn{from{opacity:0;transform:translateY(7px) scale(.92)}to{opacity:1;transform:none}}
 .calEmpty{margin:16px 0 2px;text-align:center;font:1.1rem/1.4 var(--hand);color:#6f7b96;background:#00000006;border:1.5px dashed #b9ab8e;border-radius:12px;padding:14px}
 .calDay{margin-top:14px;padding-top:12px;border-top:2px dotted #c3b491}
-.calDayHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font:1.16rem var(--hand);color:var(--cover)}
+.calDayHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font:1.16rem var(--hand);color:var(--accent)}
 .calDayHead small{font:inherit;color:#6f7b96}
 .calItems{display:flex;flex-direction:column;gap:6px}
 .calItem{display:flex;align-items:center;gap:10px;width:100%;border:0;text-align:left;background:#fff8;border-radius:10px;padding:6px 10px 6px 6px;cursor:pointer;color:var(--ink);font:1.08rem/1.2 var(--hand);box-shadow:0 1px 0 #fff inset,0 0 0 1px #0000000f;transition:transform .18s,background .18s,box-shadow .18s}
@@ -418,32 +448,32 @@ button.calCell:hover{transform:translateY(-2px) rotate(-.6deg);box-shadow:0 8px 
 .calItem img{width:54px;height:38px;object-fit:cover;border-radius:5px;flex:none;box-shadow:0 1px 3px #0004;background:#fff}
 .calItem .ciText{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .calItem .ciText em{font-style:normal;color:#8b96ae}
-.calItem .ciPage{flex:none;font:600 .76rem/1 system-ui,sans-serif;color:var(--cover);background:#00000008;border-radius:99px;padding:5px 8px}
+.calItem .ciPage{flex:none;font:600 .76rem/1 system-ui,sans-serif;color:var(--accent);background:#00000008;border-radius:99px;padding:5px 8px}
 /* ---------- sticker picker ---------- */
 .stickRow{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
-.lnk.on{color:var(--cover);text-decoration:underline dotted;text-underline-offset:4px}
+.lnk.on{color:var(--accent);text-decoration:underline dotted;text-underline-offset:4px}
 dialog#stickerTray{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100vh;margin:0;color:var(--ink);overflow:hidden}
 dialog#stickerTray::backdrop{background:#090d17d9;backdrop-filter:blur(5px);animation:backdropIn .25s ease-out}
 dialog#stickerTray[open]{display:flex;align-items:center;justify-content:center;padding:22px}
 .traySheet{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;background:linear-gradient(180deg,#faf4e6,#f0e6d0);border-radius:16px;padding:20px 22px 16px;box-shadow:0 34px 90px #000b,0 2px 0 #fff inset,0 0 0 1px #00000014;animation:calIn .38s cubic-bezier(.2,.9,.25,1.08) both;scrollbar-width:thin;scrollbar-color:#c9b992 transparent}
 .trayHead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .trayHead .calClose{background:none;border:0;font:1.6rem/1 system-ui,sans-serif;color:#8a95ad;cursor:pointer;padding:2px 8px;border-radius:6px;transition:color .18s,transform .22s}
-.trayHead .calClose:hover{color:var(--cover);transform:rotate(90deg)}
+.trayHead .calClose:hover{color:var(--accent);transform:rotate(90deg)}
 .trayGroup{font:1.12rem var(--hand);color:#8b7f66;margin:14px 2px 6px}
 .trayGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:10px}
 .traySticker{position:relative;aspect-ratio:1/1;border:0;border-radius:14px;background:#fff7;box-shadow:0 1px 0 #fff inset,0 0 0 1px #00000010;cursor:pointer;padding:9px;transition:transform .18s,box-shadow .18s,background .18s}
 .traySticker svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px #0004);pointer-events:none}
 .traySticker:hover{transform:translateY(-3px) rotate(-2deg);background:#fff}
 .traySticker:active{transform:scale(.94)}
-.traySticker[aria-pressed="true"]{background:#fff;box-shadow:0 0 0 2.5px var(--cover) inset,0 6px 14px -6px #0008}
-.traySticker[aria-pressed="true"]::after{content:"✓";position:absolute;top:-7px;right:-7px;width:23px;height:23px;border-radius:99px;background:var(--cover);color:#fff;font:700 13px/23px system-ui,sans-serif;text-align:center;box-shadow:0 2px 5px #0005,0 0 0 2px #faf4e6}
+.traySticker[aria-pressed="true"]{background:#fff;box-shadow:0 0 0 2.5px var(--accent) inset,0 6px 14px -6px #0008}
+.traySticker[aria-pressed="true"]::after{content:"✓";position:absolute;top:-7px;right:-7px;width:23px;height:23px;border-radius:99px;background:var(--accent);color:#fff;font:700 13px/23px system-ui,sans-serif;text-align:center;box-shadow:0 2px 5px #0005,0 0 0 2px #faf4e6}
 .traySticker.pop{animation:trayPop .3s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes trayPop{50%{transform:scale(1.12) rotate(-4deg)}}
 .trayFoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:2px dotted #c3b491}
 .trayFoot .lnk{font-size:1rem}
 .trayFoot .lnk:disabled{opacity:.45;cursor:default;text-decoration:none}
 .trayDone{font:1.2rem var(--hand);color:#22345e;background:none;border:0;border-bottom:2.5px solid #22345e;padding:0 2px 2px;cursor:pointer;transition:color .18s,border-color .18s,transform .18s}
-.trayDone:hover{color:var(--cover);border-color:var(--cover);transform:translateY(-1px)}
+.trayDone:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
 .trayDone:active{transform:scale(.96)}
 
 /* ---------- print / export ---------- */
@@ -452,12 +482,12 @@ dialog#stickerTray[open]{display:flex;align-items:center;justify-content:center;
   html,body{background:#fff!important;color:#222}
   body #topbar,body #stage,body #welcome,body #msg,body dialog,body .ambient,body .dropVeil,body::before{display:none!important}
   #printView{display:block;padding:8mm 6mm;font-family:var(--hand);color:#24345e}
-  .print-head{font-size:26pt;color:var(--cover);margin:0 0 2mm}
+  .print-head{font-size:26pt;color:var(--accent);margin:0 0 2mm}
   .print-sub{font-size:12pt;color:#5d6f97;margin:0 0 8mm}
   .print-entry{break-inside:avoid;page-break-inside:avoid;margin:0 0 10mm;text-align:center}
   .print-entry img{max-width:78%;max-height:95mm;border:4px solid #fff;box-shadow:0 2px 10px #0003}
   .print-entry figcaption{margin-top:4mm;font-size:15pt}
-  .print-entry .pdate{color:var(--cover);margin-right:8px}
+  .print-entry .pdate{color:var(--accent);margin-right:8px}
 }
 
 /* ---------- responsive ---------- */
@@ -518,6 +548,14 @@ dialog#stickerTray[open]{display:flex;align-items:center;justify-content:center;
   .traySticker{padding:7px;border-radius:12px}
   .trayGroup{margin:10px 2px 5px;font-size:1rem}
   .stickRow{gap:2px 12px}
+  .entries.multi{gap:2px 6px}
+  .entries.multi .shot img{max-height:min(22cqh,112px)}
+  .entries.multi[data-count="5"] .shot img,.entries.multi[data-count="6"] .shot img{max-height:min(15cqh,76px)}
+  .page.hosting .entries.multi .shot img{max-height:min(18cqh,92px)}
+  .page.hosting .entries.multi[data-count="5"] .shot img,.page.hosting .entries.multi[data-count="6"] .shot img{max-height:min(12cqh,62px)}
+  .entries.multi .cap{font-size:.98rem}
+  .entries.multi .tape{width:44px;height:16px;top:-8px}
+  .addHere{font-size:.9rem;padding:2px 9px 4px}
 }
 @media (min-width:760px) and (max-width:980px){
   .month{font-size:2rem}
@@ -564,7 +602,7 @@ dialog#stickerTray[open]{display:flex;align-items:center;justify-content:center;
     <span class="mini-sticker ms1" id="helloSticker1" aria-hidden="true"></span>
     <span class="mini-sticker ms2" id="helloSticker2" aria-hidden="true"></span>
     <h1>hello.</h1>
-    <p class="intro">This is a diary for the good moments: a kind message, a green build, a finished run. Drop or paste a screenshot on the book and it gets taped in.</p>
+    <p class="intro">This is a diary for the good moments: a kind message, a green build, a finished run. Drop or paste a screenshot on the book and it gets taped in. Pick a few at once, or add more to a page, and they share one page.</p>
     <label class="row"><span class="lab">call it</span><input class="underline" id="setupName" maxlength="24" autocomplete="off" spellcheck="false" placeholder="happy pages"></label>
     <label class="row"><span class="lab">for</span><input class="underline" id="setupOwner" maxlength="24" autocomplete="off" spellcheck="false" placeholder="your name (optional)"></label>
     <div class="row"><span class="lab">cover</span><div class="swatches" id="setupCovers" role="group" aria-label="Cover colour"></div></div>
@@ -585,7 +623,7 @@ dialog#stickerTray[open]{display:flex;align-items:center;justify-content:center;
         <div class="stickers" id="stickersLeft" aria-hidden="true"></div>
         <div class="month"><span id="monthLabel">december</span><span class="year" id="yearLabel"></span></div>
         <div class="entries" id="entriesLeft"></div>
-        <button type="button" class="addBox" id="addBox"><span class="plus" aria-hidden="true">+</span><span>add a win</span></button>
+        <button type="button" class="addBox" id="addBox" title="Add a win — pick several pictures at once and they share one page"><span class="plus" aria-hidden="true">+</span><span>add a win</span></button>
         <p class="hintMob" id="hintMob">that one is an example. drop a screenshot on the book and yours gets taped in here.</p>
         <div class="pageFoot"><span class="ownerLabel" id="ownerLeft"></span><span></span></div>
         <span class="curl" aria-hidden="true"></span>
@@ -708,6 +746,7 @@ dialog#stickerTray[open]{display:flex;align-items:center;justify-content:center;
 /* ================= constants & helpers ================= */
 const $ = id => document.getElementById(id);
 const PER_DESKTOP = 2;
+const PAGE_MAX = 6; // most pictures that can share one page
 const MAX_EDGE = 1800;
 const KEEP_BYTES = 300 * 1024;
 const MAX_NOTE = 90;
@@ -717,7 +756,7 @@ const NO_DB = 'unavailable';
 
 const COVERS = {
   black: '#26262b', navy: '#1f2f5c', red: '#9e3b33', green: '#2f5b46',
-  plum: '#5b2f55', tan: '#a9794a', teal: '#1f5d61'
+  plum: '#5b2f55', tan: '#a9794a', teal: '#1f5d61', pink: '#FDA8BF'
 };
 const PAGE_STYLES = ['dots', 'lines', 'grid', 'plain'];
 const BUILTIN_FONTS = [
@@ -799,6 +838,7 @@ let fontRecords = [];
 let msgTimer = 0;
 let msgHold = 0;
 let freshIds = new Set();
+let pendingPage = null; // wins of the page that asked for "add pictures here"
 let activeDay = ''; // date for new pictures, YYYY-MM-DD
 let calY = 0, calM = 0, calSelected = '';
 
@@ -836,10 +876,22 @@ const sorted = () => [...wins].sort((a, b) => {
   if (da !== db) return da < db ? -1 : 1;
   return (Number(a.at) || 0) - (Number(b.at) || 0) || String(a.id).localeCompare(String(b.id));
 });
+// A page holds one picture, or several that share a `page` key (a little collage).
+const pageKeyOf = w => (w.page ? 'p:' + w.page : 'w:' + w.id);
+function pageGroups() {
+  const groups = new Map();
+  for (const w of sorted()) {
+    const k = pageKeyOf(w);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(w);
+  }
+  return [...groups.values()];
+}
 const perView = () => (matchMedia('(min-width:760px)').matches ? PER_DESKTOP : 1);
-const pagesCount = () => Math.max(1, Math.ceil(wins.length / perView()));
+const pagesCount = () => Math.max(1, Math.ceil(pageGroups().length / perView()));
 const pageOfWin = w => {
-  const i = sorted().indexOf(w);
+  const k = pageKeyOf(w);
+  const i = pageGroups().findIndex(g => pageKeyOf(g[0]) === k);
   return i < 0 ? 0 : Math.floor(i / perView());
 };
 
@@ -1095,9 +1147,19 @@ function paintHelloStickers() {
   if (b) b.innerHTML = STICKERS[names[2] || names[names.length - 1]] || STICKERS[names[0]];
 }
 
+function isLightColour(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255) > 0.42;
+}
+
 function applyConfig() {
   const root = document.documentElement;
-  root.style.setProperty('--cover', COVERS[config.cover] || COVERS.red);
+  const coverHex = COVERS[config.cover] || COVERS.red;
+  root.style.setProperty('--cover', coverHex);
+  root.classList.toggle('light-cover', isLightColour(coverHex));
   root.style.setProperty('--hand', handStack(config.font));
   book.dataset.pages = PAGE_STYLES.includes(config.pages) ? config.pages : 'dots';
   const nm = config.name || 'happy pages';
@@ -1233,7 +1295,9 @@ async function changeDay(w, value) {
   if (value === prev) return;
   const hadDay = validDay(w.day);
   const prevStored = w.day;
+  const prevPage = w.page;
   w.day = value;
+  delete w.page; // a new day takes this picture off a shared page and onto its own page
   const target = pageOfWin(w);
   const dir = target > cur ? 1 : target < cur ? -1 : 0;
   cur = target;
@@ -1246,6 +1310,7 @@ async function changeDay(w, value) {
     if (err && err.message === NO_DB) say("Date changed here only — this browser can't save changes.");
     else {
       if (hadDay) w.day = prevStored; else delete w.day;
+      if (prevPage !== undefined) w.page = prevPage;
       cur = Math.min(cur, pagesCount() - 1);
       render();
       say("Couldn't save the new date. Please try again.");
@@ -1358,6 +1423,22 @@ function card(w, headerMonthKey, index) {
   return art;
 }
 
+function fillPage(host, group, headerMonthKey) {
+  host.textContent = '';
+  host.classList.toggle('multi', group.length > 1);
+  if (group.length) host.dataset.count = String(group.length);
+  else delete host.dataset.count;
+  group.forEach((w, i) => host.append(card(w, headerMonthKey, i)));
+  if (!group.length || group.length >= PAGE_MAX) return;
+  const more = el('button', 'addHere');
+  more.type = 'button';
+  more.title = 'Add more pictures to this page';
+  more.setAttribute('aria-label', 'Add more pictures to this page');
+  more.innerHTML = '<span class="plus" aria-hidden="true">+</span><span>add pictures here</span>';
+  more.onclick = () => { pendingPage = group.slice(); $('file').click(); };
+  host.append(more);
+}
+
 function render(dir) {
   // Snapshot the leaving page before the DOM changes, then celebrate with a real turning leaf.
   stopActiveFlip();
@@ -1377,12 +1458,14 @@ function render(dir) {
   }
 
   const all = sorted();
+  const groups = pageGroups();
   const per = perView();
-  const pages = pagesCount();
+  const pages = Math.max(1, Math.ceil(groups.length / per));
   cur = Math.max(0, Math.min(cur, pages - 1));
-  const shown = all.slice(cur * per, cur * per + per);
+  const shown = groups.slice(cur * per, cur * per + per);
+  const shownAll = shown.flat();
 
-  const first = shown[0] || all[0];
+  const first = shownAll[0] || all[0];
   const monthDate = first ? winDate(first) : new Date();
   const headerMonthKey = monthKeyOf(monthDate);
   const monthEl = book.querySelector('.month');
@@ -1394,15 +1477,16 @@ function render(dir) {
     try { monthEl.animate([{ opacity: 0, transform: 'translateY(9px) rotate(-2deg)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.9,.25,1.1)' }); } catch {}
   }
 
-  listLeft.textContent = '';
-  listRight.textContent = '';
-  if (shown[0]) listLeft.append(card(shown[0], headerMonthKey, 0));
-  if (per === 2 && shown[1]) listRight.append(card(shown[1], headerMonthKey, 1));
+  fillPage(listLeft, shown[0] || [], headerMonthKey);
+  fillPage(listRight, per === 2 ? (shown[1] || []) : [], headerMonthKey);
 
-  // "+ add a win" lives on the left page, except on the last spread of an odd
-  // number of wins, where it fills the free right page instead.
+  // "+ add a win" lives on the left page, except on the free right page of a
+  // half-empty last spread — or on whichever page is less crowded.
   const onLast = cur === pages - 1;
-  const hostRight = per === 2 && onLast && all.length > 0 && all.length % 2 === 1;
+  const freeRight = per === 2 && onLast && groups.length > 0 && groups.length % 2 === 1;
+  const leftN = shown[0] ? shown[0].length : 0;
+  const rightN = shown[1] ? shown[1].length : 0;
+  const hostRight = freeRight || (per === 2 && !!shown[0] && !!shown[1] && rightN < leftN);
   pageLeft.classList.toggle('hosting', !hostRight);
   pageLeft.classList.toggle('empty', !shown[0]);
   pageRight.classList.toggle('hosting', per === 2 && hostRight);
@@ -1440,6 +1524,8 @@ $('next').onclick = () => turn(1);
 /* ================= adding pictures ================= */
 async function addFiles(fileList) {
   const files = Array.from(fileList || []);
+  const pending = pendingPage ? pendingPage.filter(w => wins.includes(w)) : [];
+  pendingPage = null;
   if (!files.length || document.body.classList.contains('welcome')) return;
   const imgs = files.filter(f => f.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|bmp|avif|svg|heic|heif)$/i.test(f.name));
   if (!imgs.length) { say('Only pictures can be added.'); return; }
@@ -1449,16 +1535,45 @@ async function addFiles(fileList) {
   say(imgs.length > 1 ? 'Taping pictures in…' : 'Taping picture in…', 10000);
   const base = Date.now();
   const day = validDay(activeDay) ? activeDay : todayKey();
-  const added = [];
+  const blobs = [];
   let skipped = 0;
   for (let i = 0; i < imgs.length; i++) {
-    try {
-      const blob = await prepareImage(imgs[i]);
-      added.push({ id: base.toString(36) + '-' + i + '-' + Math.random().toString(36).slice(2, 8), at: base + i, day, note: '', blob });
-    } catch { skipped++; }
+    try { blobs.push(await prepareImage(imgs[i])); } catch { skipped++; }
   }
   adding = false;
-  if (!added.length) { say("Couldn't read that picture — try PNG, JPG or WebP."); return; }
+  if (!blobs.length) { say("Couldn't read that picture — try PNG, JPG or WebP."); return; }
+
+  // Lay the pictures out: up to PAGE_MAX share a page. Picking several at once keeps
+  // them together on one fresh page; "add pictures here" tops up an existing page first.
+  const newPageId = () => 'pg' + base.toString(36) + Math.random().toString(36).slice(2, 6);
+  const retagged = [];
+  const plans = [];
+  let rest = blobs.slice();
+  if (pending.length) {
+    const room = Math.max(0, PAGE_MAX - pending.length);
+    if (room > 0) {
+      let key = pending[0].page;
+      if (!key) {
+        key = newPageId();
+        for (const w of pending) { w.page = key; retagged.push(w); }
+      }
+      plans.push({ page: key, items: rest.splice(0, room) });
+    }
+  }
+  while (rest.length) {
+    const chunk = rest.splice(0, PAGE_MAX);
+    plans.push({ page: chunk.length > 1 ? newPageId() : '', items: chunk });
+  }
+  const added = [];
+  let seq = 0;
+  for (const plan of plans) {
+    for (const blob of plan.items) {
+      const k = seq++;
+      const w = { id: base.toString(36) + '-' + k + '-' + Math.random().toString(36).slice(2, 8), at: base + k, day, note: '', blob };
+      if (plan.page) w.page = plan.page;
+      added.push(w);
+    }
+  }
 
   wins.push(...added);
   freshIds = new Set(added.map(w => w.id));
@@ -1467,14 +1582,21 @@ async function addFiles(fileList) {
   cur = target;
   render(dir);
 
-  const results = await Promise.all(added.map(w =>
-    persist('w', s => s.put(w)).then(() => 'ok', err => (err && err.message === NO_DB) ? NO_DB : 'failed')
-  ));
-  const failed = added.filter((_, i) => results[i] === 'failed');
-  if (failed.length) { wins = wins.filter(w => !failed.includes(w)); render(); }
+  const mark = p => p.then(() => 'ok', err => (err && err.message === NO_DB) ? NO_DB : 'failed');
+  // The page's old pictures keep their place in the book even if re-tagging them fails;
+  // only brand-new pictures are dropped when storage refuses them.
+  const retagRes = await Promise.all(retagged.map(w => mark(persist('w', s => s.put(w)))));
+  const addRes = await Promise.all(added.map(w => mark(persist('w', s => s.put(w)))));
+  const results = retagRes.concat(addRes);
+  const failedRetag = retagged.filter((_, i) => retagRes[i] === 'failed');
+  failedRetag.forEach(w => { delete w.page; });
+  const failed = added.filter((_, i) => addRes[i] === 'failed');
+  if (failed.length) wins = wins.filter(w => !failed.includes(w));
+  if (failed.length || failedRetag.length) render();
   const okCount = added.length - failed.length;
+  const lost = failed.length + failedRetag.length;
   const parts = [];
-  if (failed.length) parts.push(`Storage is full — ${failed.length} picture${failed.length > 1 ? 's' : ''} couldn't be saved.`);
+  if (lost) parts.push(`Storage is full — ${lost} picture${lost > 1 ? 's' : ''} couldn't be saved.`);
   if (okCount) {
     if (results.includes(NO_DB)) parts.push("Taped in for now — this browser can't save, so it will be gone when you close this tab.");
     else if (added.length === 1) parts.push(skipped ? 'Taped in! ✨ (1 file skipped)' : 'Taped in! ✨');
@@ -1518,8 +1640,9 @@ function winsByDayInMonth(y, m) {
 function openCalendar() {
   if (!inApp()) return;
   if (!panel.hidden) setPanel(false);
-  const all = sorted();
-  const firstShown = all[cur * perView()];
+  const groups = pageGroups();
+  const pageGroup = groups[cur * perView()];
+  const firstShown = pageGroup && pageGroup[0];
   const base = firstShown ? winDate(firstShown) : new Date();
   calY = base.getFullYear();
   calM = base.getMonth();
@@ -1849,6 +1972,7 @@ async function doBackup() {
     const out = [];
     for (const w of sorted()) {
       const rec = { id: w.id, at: w.at, day: winDay(w), note: w.note || '' };
+      if (w.page) rec.page = w.page;
       rec.src = w.blob ? await blobToDataURL(w.blob) : (w.src || '');
       if (rec.src) out.push(rec);
     }
@@ -1873,6 +1997,7 @@ async function doRestore(file) {
     try { blob = dataURLToBlob(rec.src); } catch { failed++; continue; }
     const at = Number(rec.at) || Date.now();
     const w = { id: rec.id, at, day: validDay(rec.day) ? rec.day : dayKeyAt(at), note: String(rec.note || '').slice(0, MAX_NOTE), blob };
+    if (typeof rec.page === 'string' && rec.page) w.page = rec.page.slice(0, 40);
     wins.push(w);
     have.add(w.id);
     try { await persist('w', s => s.put(w)); added++; }
@@ -1908,8 +2033,8 @@ async function doRestore(file) {
   say(bits.join(' '));
 }
 
-$('panelAdd').onclick = () => $('file').click();
-addBox.onclick = () => $('file').click();
+$('panelAdd').onclick = () => { pendingPage = null; $('file').click(); };
+addBox.onclick = () => { pendingPage = null; $('file').click(); };
 $('file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
 $('backupBtn').onclick = doBackup;
 $('restoreBtn').onclick = () => $('backupFile').click();
@@ -1925,7 +2050,7 @@ $('clearBtn').onclick = () => {
   if (!clearArmed) {
     clearArmed = true;
     b.textContent = 'tap again to clear';
-    b.style.color = 'var(--cover)';
+    b.style.color = 'var(--accent)';
     clearTimeout(clearTimer);
     clearTimer = setTimeout(() => { clearArmed = false; b.textContent = 'clear all…'; b.style.color = ''; }, 3000);
     return;
@@ -2222,6 +2347,7 @@ addEventListener('drop', e => {
   dragDepth = 0;
   document.body.classList.remove('over');
   if (!inApp()) return;
+  pendingPage = null;
   const files = e.dataTransfer && e.dataTransfer.files;
   if (files && files.length) addFiles(files);
 });
@@ -2233,7 +2359,7 @@ addEventListener('paste', e => {
   if ((!files || !files.length) && dt.items) {
     files = Array.from(dt.items).filter(i => i.kind === 'file').map(i => i.getAsFile()).filter(Boolean);
   }
-  if (files && files.length) addFiles(files);
+  if (files && files.length) { pendingPage = null; addFiles(files); }
 });
 
 const mqDesktop = matchMedia('(min-width:760px)');

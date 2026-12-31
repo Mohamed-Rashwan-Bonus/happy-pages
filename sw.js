@@ -1,5 +1,5 @@
 /* Happy Pages — service worker (offline app shell) */
-const CACHE = 'happy-pages-v3';
+const CACHE = 'happy-pages-v4';
 const SHELL = [
   './',
   './index.html',
